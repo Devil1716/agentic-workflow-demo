@@ -69,7 +69,13 @@ public class DateUtilsTest {
     public void testGetQuarter() {
         Calendar cal = Calendar.getInstance();
         cal.set(2024, Calendar.JANUARY, 15);
-        assertEquals(1, DateUtils.getQuarter(cal.getTime())); // FAILS: returns 0
+        assertEquals(1, DateUtils.getQuarter(cal.getTime()));
+        cal.set(2024, Calendar.APRIL, 1);
+        assertEquals(2, DateUtils.getQuarter(cal.getTime()));
+        cal.set(2024, Calendar.JULY, 1);
+        assertEquals(3, DateUtils.getQuarter(cal.getTime()));
+        cal.set(2024, Calendar.OCTOBER, 1);
+        assertEquals(4, DateUtils.getQuarter(cal.getTime()));
     }
     
     @Test
